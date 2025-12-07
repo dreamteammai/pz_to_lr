@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <title>Доска объявлений</title>
+    <link rel="stylesheet" type="text/css"
+        href="{% static 'bboard/style.css' %}">
+</head>
+<body>
+
+<img src="{% static 'bboard/bg.jpg' %}" alt="Улыбка" style="width:120px; display:block; margin:auto;">
+
+    <h1>Доска объявлений</h1>
+
+    <nav>
+        <a href="{% url 'index' %}">Главная</a>
+        <a href="{% url 'add' %}">Добавить</a>
+        {% for rubric in rubrics %}
+            <a href="{% url 'rubric_bbs' rubric.pk %}">{{ rubric.name }}</a>
+        {% endfor %}
+    </nav>
+
+    <hr>
+<main>
+    {% block content %}{% endblock %}
+<main>
+</body>
+</html>
